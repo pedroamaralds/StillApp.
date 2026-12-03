@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Still.</title>
+<meta name="theme-color" content="#f5f5f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Still.">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter.woff) format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--bg:#f5f5f1;--card:#fff;--fg:#1c1d1f;--mute:#7b7f84;--line:#e4e4de;--btn:#1c1d1f;--btnfg:#fff;--danger:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--card:#202225;--fg:#f3f3f1;--mute:#8b9096;--line:#2e3135;--btn:#ececea;--btnfg:#17181a;--danger:#ff7a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181a;--card:#202225;--fg:#f3f3f1;--mute:#8b9096;--line:#2e3135;--btn:#ececea;--btnfg:#17181a;--danger:#ff7a6b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:22px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:600}
+h1 i{font-style:normal;color:var(--mute)}
+.sub{font-size:11px;color:var(--mute);letter-spacing:.12em;font-weight:500;margin-top:4px}
+.tools{display:flex;gap:6px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.ic{width:42px;height:42px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
+.ic:hover{background:var(--line)}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.add{background:var(--btn);color:var(--btnfg)}
+.add:hover{background:var(--btn);opacity:.88}
+.add svg{width:24px;height:24px}
+.add.ic{width:46px;height:46px}
+h2{font-size:24px;letter-spacing:-.03em;font-weight:500;margin:44px 0 6px}
+.lead{margin:0 0 22px;color:var(--mute);font-size:15px}
+.item{position:relative;margin-bottom:14px;border-radius:26px;overflow:hidden;background:var(--line)}
+.acts{position:absolute;inset:0 0 0 auto;display:flex;align-items:stretch}
+.acts button{width:78px;border:0;background:var(--line);font-size:13px;font-weight:500}
+.acts button.del{color:var(--danger)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 24px;transition:transform .22s ease;touch-action:pan-y;user-select:none;cursor:pointer}
+.card.drag{transition:none}
+.name{font-size:15px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.big{font-size:52px;font-weight:300;letter-spacing:-.04em;margin:14px 0 8px;line-height:1}
+.big small{font-size:20px;font-weight:400;letter-spacing:0;margin-left:6px}
+.meta{font-size:12px;color:var(--mute);line-height:1.7}
+.empty{color:var(--mute);text-align:center;padding:60px 0;font-size:15px}
+footer{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--bg);width:100%;max-width:420px;border-radius:28px;padding:26px;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 20px;font-size:24px;letter-spacing:-.03em;font-weight:500}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:16px 0 8px}
+input[type=text],input[type=date],input[type=time]{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+input[type=text],input[type=date],input[type=time]{display:block;height:52px;min-width:0;max-width:100%;margin:0;-webkit-appearance:none;appearance:none;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:.6}
+.modal{overflow-x:hidden}
+.fld{position:relative;display:flex;align-items:center;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;overflow:hidden}
+.fld input{position:absolute;inset:0;width:100%;height:100%;min-width:0;margin:0;padding:0;border:0;background:transparent;opacity:0;font-size:16px}
+.sync{padding-bottom:20px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.sync .t{font-size:16px;font-weight:500}
+.sync .hint{margin:4px 0 12px}
+.sync input{display:block;width:100%;height:52px;padding:0 14px;margin:0 0 8px;font:inherit;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);-webkit-appearance:none;appearance:none}
+.sync .row{margin-top:4px}
+.sync .row .b{flex:1}
+[hidden]{display:none!important}
+.fld:focus-within{outline:2px solid var(--fg);outline-offset:2px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--fg);font-weight:500;margin:4px 0}
+.chk input{width:20px;height:20px;accent-color:var(--btn)}
+.hint{font-size:12px;color:var(--mute);margin-top:12px;line-height:1.5}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.b{padding:13px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.b.p{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+.ov.sh{align-items:center;padding:20px}
+.sheet{max-width:440px;padding:10px 12px 12px;border-radius:30px}
+.ov.on .sheet{animation:up .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 12px}
+.shHead{text-align:center;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:12px}
+.grp{background:var(--card);border-radius:20px;overflow:hidden;margin-bottom:10px}
+.grp:last-child{margin-bottom:0}
+.sheet button.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:17px 18px;border:0;background:none;font-size:16px;font-weight:400}
+.sheet button.opt+button.opt{border-top:1px solid var(--line)}
+.sheet button.opt:hover{background:var(--line)}
+.sheet button.opt.del{color:var(--danger)}
+.sheet button.opt svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--btn);color:var(--btnfg);padding:12px 18px;border-radius:14px;font-size:14px;z-index:40;display:none;max-width:90%}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.ov.on .sheet{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Still<i>.</i></h1><div class="sub">MEUS OBJETIVOS</div></div>
+    <div class="tools">
+      <button class="ic" id="bCfg" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="ic" id="bTheme" aria-label="Alternar tema"><svg viewBox="0 0 24 24" id="themeIc"></svg></button>
+      <button class="ic add" id="bAdd" aria-label="Adicionar objetivo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+  </header>
+  <h2>Um dia de cada vez.</h2>
+  <p class="lead">Pequenos passos também são progresso.</p>
+  <div id="list"></div>
+</div>
+<footer>Cada dia conta.</footer>
+
+<div class="ov" id="ovGoal"><div class="modal">
+  <h3 id="goalTitle">Adicionar objetivo</h3>
+  <label for="gName">Nome</label>
+  <input type="text" id="gName" maxlength="40" placeholder="Ex.: Álcool, cigarro, estudos...">
+  <label for="gDate">Data de início</label>
+  <div class="fld"><span id="gDateTxt"></span><input type="date" id="gDate" aria-label="Data de início"></div>
+  <div class="hint">Você pode alterar essas informações depois.</div>
+  <div class="row"><button class="b" data-close>Cancelar</button><button class="b p" id="gSave">Salvar</button></div>
+</div></div>
+
+<div class="ov sh" id="ovSheet"><div class="modal sheet">
+  <div class="grab"></div>
+  <div class="shHead" id="shName"></div>
+  <div class="grp">
+    <button class="opt" id="shEdit"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editar</button>
+    <button class="opt" id="shReset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Reiniciar contagem</button>
+  </div>
+  <div class="grp">
+    <button class="opt del" id="shDel"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>Excluir</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ovCfg"><div class="modal">
+  <h3>Configurações</h3>
+  <div class="sync">
+    <div class="t">Sincronização</div>
+    <div class="hint" id="syncStatus">Carregando...</div>
+    <div id="syncForm" hidden>
+      <input type="email" id="syEmail" placeholder="E-mail" autocomplete="email" autocapitalize="none">
+      <input type="password" id="syPass" placeholder="Senha (mín. 6 caracteres)" autocomplete="current-password">
+      <div class="row"><button class="b" id="syNew">Criar conta</button><button class="b p" id="syIn">Entrar</button></div>
+    </div>
+    <div id="syncOut" hidden><div class="row"><button class="b" id="syOut">Sair da conta</button></div></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="cOn"> Ativar lembrete diário</label>
+  <label for="cTime">Horário do lembrete</label>
+  <div class="fld"><span id="cTimeTxt"></span><input type="time" id="cTime" value="20:00" aria-label="Horário do lembrete"></div>
+  <label for="cMsg">Mensagem</label>
+  <input type="text" id="cMsg" maxlength="60" placeholder="Como foi hoje?">
+  <div class="hint">O navegador precisa permitir notificações. Nesta versão, o lembrete só dispara com o Still aberto. O envio com o app fechado entra na etapa do PWA com sincronização.</div>
+  <div class="row"><button class="b" data-close>Cancelar</button><button class="b p" id="cSave">Salvar</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const K={g:'still:goals',c:'still:cfg',t:'still:theme',l:'still:lastNotif'};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let goals=store.get(K.g,[]);
+let cfg=Object.assign({on:false,time:'20:00',msg:'Como foi hoje?'},store.get(K.c,{}));
+let editing=null,current=null;
+const save=()=>{store.set(K.g,goals);if(window.onStillSave)window.onStillSave()};
+window.StillSync={getGoals:()=>goals,setGoals:g=>{goals=g;store.set(K.g,goals);render()}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+/* tema */
+const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function isDark(){const t=store.get(K.t,null);return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function applyTheme(){document.documentElement.dataset.theme=isDark()?'dark':'light';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=isDark()?'#17181a':'#f5f5f1';$('#themeIc').innerHTML=isDark()?sun:moon}
+$('#bTheme').onclick=()=>{store.set(K.t,isDark()?'light':'dark');applyTheme()};
+
+/* contagem */
+function elapsed(g){
+  const [y,m,d]=g.start.split('-').map(Number);
+  const ms=Math.max(0,Date.now()-new Date(y,m-1,d).getTime());
+  const h=Math.floor(ms/3600000);
+  return {days:Math.floor(h/24),hrs:h%24,total:h};
+}
+function fmtDate(s){const [y,m,d]=s.split('-').map(Number);return d+' de '+MES[m-1]+' de '+y}
+function render(){
+  const l=$('#list');
+  const vis=goals.filter(g=>!g.del);
+  if(!vis.length){l.innerHTML='<div class="empty">Nenhum objetivo ainda.<br>Toque em + para começar.</div>';return}
+  l.innerHTML=vis.map(g=>{
+    const e=elapsed(g);
+    return `<div class="item" data-id="${g.id}">
+      <div class="acts"><button data-a="edit">Editar</button><button data-a="reset">Reiniciar</button><button class="del" data-a="del">Excluir</button></div>
+      <div class="card"><div class="name">${esc(g.name)}</div>
+      <div class="big">${e.days}<small>${e.days===1?'dia':'dias'}</small></div>
+      <div class="meta">${e.days} ${e.days===1?'dia':'dias'} e ${e.hrs} ${e.hrs===1?'hora':'horas'} · ${e.total} horas no total<br>Desde ${fmtDate(g.start)}</div></div></div>`}).join('');
+}
+
+/* gestos: arrastar (celular) e clicar (PC) */
+const OPEN=-234;
+let drag=null;
+$('#list').addEventListener('pointerdown',ev=>{
+  const card=ev.target.closest('.card');if(!card)return;
+  drag={card,x:ev.clientX,y:ev.clientY,base:card.dataset.open?OPEN:0,dx:0,moved:false,id:card.parentNode.dataset.id};
+});
+addEventListener('pointermove',ev=>{
+  if(!drag)return;
+  const dx=ev.clientX-drag.x;
+  if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(ev.clientY-drag.y)){
+    drag.moved=true;drag.card.classList.add('drag');
+    drag.dx=Math.min(0,Math.max(OPEN,drag.base+dx));
+    drag.card.style.transform=`translateX(${drag.dx}px)`;
+  }
+});
+addEventListener('pointerup',()=>{
+  if(!drag)return;
+  const d=drag;drag=null;d.card.classList.remove('drag');
+  if(d.moved){
+    const open=d.dx<OPEN/2;
+    document.querySelectorAll('.card').forEach(c=>{c.style.transform='';delete c.dataset.open});
+    if(open){d.card.style.transform=`translateX(${OPEN}px)`;d.card.dataset.open='1'}
+  }else if(d.card.dataset.open){d.card.style.transform='';delete d.card.dataset.open}
+  else openSheet(d.id);
+});
+addEventListener('pointercancel',()=>{if(drag){drag.card.classList.remove('drag');drag=null}});
+$('#list').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-a]');if(!b)return;
+  const id=b.closest('.item').dataset.id;current=id;
+  ({edit:()=>openGoal(id),reset:()=>doReset(id),del:()=>doDel(id)})[b.dataset.a]();
+});
+
+/* ações */
+const find=id=>goals.find(g=>g.id===id);
+function openSheet(id){current=id;$('#shName').textContent=find(id).name;$('#ovSheet').classList.add('on')}
+function doReset(id){const g=find(id);if(!g)return;g.start=today();g.u=Date.now();save();render();closeAll();toast('Contagem reiniciada')}
+function doDel(id){const g=find(id);if(!g||!confirm('Excluir "'+g.name+'"?'))return;g.del=true;g.u=Date.now();save();render();closeAll();toast('Objetivo excluído')}
+$('#shEdit').onclick=()=>{closeAll();openGoal(current)};
+$('#shReset').onclick=()=>{if(confirm('Reiniciar a contagem de hoje?'))doReset(current)};
+$('#shDel').onclick=()=>doDel(current);
+
+function openGoal(id){
+  editing=id||null;const g=id?find(id):null;
+  $('#goalTitle').textContent=g?'Editar objetivo':'Adicionar objetivo';
+  $('#gName').value=g?g.name:'';$('#gDate').value=g?g.start:today();syncFld();
+  closeAll();$('#ovGoal').classList.add('on');setTimeout(()=>$('#gName').focus(),50);
+}
+$('#bAdd').onclick=()=>openGoal(null);
+$('#gSave').onclick=()=>{
+  const name=$('#gName').value.trim(),start=$('#gDate').value||today();
+  if(!name){$('#gName').focus();return}
+  if(editing){const g=find(editing);g.name=name;g.start=start;g.u=Date.now()}
+  else goals.unshift({id:'g'+Date.now().toString(36),name,start,u:Date.now()});
+  save();render();closeAll();
+};
+$('#gName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gSave').click()});
+
+/* lembrete */
+$('#bCfg').onclick=()=>{$('#cOn').checked=cfg.on;$('#cTime').value=cfg.time;$('#cMsg').value=cfg.msg;syncFld();$('#ovCfg').classList.add('on')};
+$('#cSave').onclick=async()=>{
+  cfg={on:$('#cOn').checked,time:$('#cTime').value||'20:00',msg:$('#cMsg').value.trim()||'Como foi hoje?'};
+  store.set(K.c,cfg);
+  if(cfg.on&&'Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
+  if(cfg.on&&(!('Notification' in window)||Notification.permission==='denied'))toast('Ative as notificações do navegador para receber o lembrete');
+  else toast(cfg.on?'Lembrete ativado para '+cfg.time:'Lembrete desativado');
+  closeAll();
+};
+function checkReminder(){
+  if(!cfg.on||!('Notification' in window)||Notification.permission!=='granted')return;
+  const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  if(hm>=cfg.time&&store.get(K.l,'')!==today()){
+    store.set(K.l,today());
+    try{new Notification('Still.',{body:cfg.msg})}catch(e){toast(cfg.msg)}
+  }
+}
+
+/* campos de data/hora (visual próprio, picker nativo por cima) */
+function syncFld(){
+  const d=$('#gDate').value;$('#gDateTxt').textContent=d?fmtDate(d):'Escolher data';
+  $('#cTimeTxt').textContent=$('#cTime').value||'20:00';
+}
+['gDate','cTime'].forEach(i=>['input','change'].forEach(ev=>$('#'+i).addEventListener(ev,syncFld)));
+
+/* modais */
+function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('pointerdown',e=>{if(e.target===o)closeAll()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+applyTheme();render();checkReminder();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+setInterval(()=>{render();checkReminder()},60000);
+</script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>
