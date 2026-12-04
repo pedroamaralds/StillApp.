@@ -1,4 +1,5 @@
-const firebaseConfig = {
+// Configuração do projeto Firebase do Still.
+export const firebaseConfig = {
   apiKey: "AIzaSyAD8oMcktqKgyZK12duayuHKFPeV8GSSJg",
   authDomain: "stillapp-testespessoais.firebaseapp.com",
   projectId: "stillapp-testespessoais",
