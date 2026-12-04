@@ -1,5 +1,3 @@
-// Cole aqui a configuração do seu projeto Firebase (Configurações do projeto > Seus apps > Web).
-// Enquanto estiver com "COLE_AQUI", o Still. funciona normalmente, só que sem sincronizar.
 export const firebaseConfig = {
   apiKey: "AIzaSy...",
   authDomain: "still-xxxx.firebaseapp.com",
