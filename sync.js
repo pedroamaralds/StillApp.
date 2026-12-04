@@ -41,8 +41,12 @@ if (!conf || !conf.apiKey || conf.apiKey.startsWith('COLE')) {
     'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
     'auth/missing-password': 'Digite a senha.',
     'auth/network-request-failed': 'Sem conexão com a internet.',
-    'auth/too-many-requests': 'Muitas tentativas. Tente de novo mais tarde.'
-  })[c] || 'Não foi possível entrar. Tente novamente.';
+    'auth/too-many-requests': 'Muitas tentativas. Tente de novo mais tarde.',
+    'auth/operation-not-allowed': 'Login por e-mail/senha desativado no Firebase (Authentication).',
+    'auth/configuration-not-found': 'Authentication ainda não foi iniciado no Firebase (botão "Vamos começar").',
+    'auth/invalid-api-key': 'apiKey inválida no firebase-config.js.',
+    'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'apiKey inválida no firebase-config.js.'
+  })[c] || ('Não foi possível entrar (' + (c || 'erro desconhecido') + ').');
 
   const act = fn => async () => {
     const e = $('#syEmail').value.trim(), p = $('#syPass').value;
