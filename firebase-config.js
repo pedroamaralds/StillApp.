@@ -1,8 +1,8 @@
-export const firebaseConfig = {
-  apiKey: "AIzaSy...",
-  authDomain: "still-xxxx.firebaseapp.com",
-  projectId: "still-xxxx",
-  storageBucket: "still-xxxx.firebasestorage.app",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abcdef"
+const firebaseConfig = {
+  apiKey: "AIzaSyAD8oMcktqKgyZK12duayuHKFPeV8GSSJg",
+  authDomain: "stillapp-testespessoais.firebaseapp.com",
+  projectId: "stillapp-testespessoais",
+  storageBucket: "stillapp-testespessoais.firebasestorage.app",
+  messagingSenderId: "918618628374",
+  appId: "1:918618628374:web:f45935fc0d6bc9012d7037"
 };
